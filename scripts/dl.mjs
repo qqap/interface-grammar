@@ -12,7 +12,7 @@ const part = out + '.part';
 const STATUS = '/tmp/dl-status.txt';
 const log = (...a) => { const m = `[${new Date().toISOString().slice(11, 19)}] ${id} ${a.join(' ')}`; console.log(m); };
 const status = (s) => {
-  const got = fs.existsSync(part) ? fs.statSync(part).size : 0;
+  const got = fs.existsSync(part) ? fs.statSync(part).size : (fs.existsSync(out) ? fs.statSync(out).size : 0);
   fs.writeFileSync(STATUS, `${new Date().toISOString()} ${id} ${s} ${got}/${total} url=${currentUrl?.slice(0, 60) ?? '-'}\n`);
 };
 let currentUrl = null;
@@ -114,7 +114,12 @@ for (let attempt = 1; attempt <= 30; attempt++) {
   const got = fs.existsSync(part) ? fs.statSync(part).size : 0;
   log(`got ${got}/${total} rc=${r.code} ${r.err}`);
   if (got < 2000) { currentUrl = null; continue; }        // expired token / error page
-  const magic = fs.existsSync(part) ? fs.readFileSync(part, { start: 0, end: 3 }).toString() : '';
+  const magic = (() => {
+    try {
+      const b = Buffer.alloc(4); const fd = fs.openSync(part, 'r');
+      fs.readSync(fd, b, 0, 4, 0); fs.closeSync(fd); return b.toString('latin1');
+    } catch { return ''; }
+  })();
   if (got === total && magic === '%PDF') {
     fs.renameSync(part, out); status('DONE'); log('DONE'); process.exit(0);
   }

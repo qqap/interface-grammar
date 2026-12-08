@@ -13,7 +13,7 @@ Source selection follows Maggie Appleton's reading list on thinking about interf
 | 07 | Apple, *Liquid Glass* (WWDC25) + HIG Materials | developer.apple.com | HTML transcripts | Free to read |
 | 08 | Ben Shneiderman, *Direct Manipulation* (1983) | cs.umd.edu/~ben | PDF | Author-hosted |
 | 09 | Don Norman, *The Design of Everyday Things* (rev. ed.) | archive.org item `the-design-of-everything-things_202512` — actually `the-design-of-everyday-things_202512` | PDF + OCR text | Lending copy, public OCR |
-| 10 | Alan Cooper, *About Face* (posture chapter) | Anna's Archive | PDF | Shadow library |
+| 10 | Alan Cooper, *About Face* 4e, ch. 9 Platform and Posture | Anna's Archive | PDF + chapter text | Shadow library |
 
 ## Notes on capture
 
@@ -24,4 +24,4 @@ Source selection follows Maggie Appleton's reading list on thinking about interf
 
 ## Distillation
 
-`references/*.md` were produced by chunked summarisation of `sources/text/` with explicit section schemas (core claim, mechanism, vocabulary, design moves, failure modes, quotes), then edited for consistency of vocabulary with `SKILL.md`. Reference 00, 03, 10, 11 and `SKILL.md` are original synthesis.
+`references/*.md` were produced by chunked summarisation of `sources/text/` with explicit section schemas (core claim, mechanism, vocabulary, design moves, failure modes, quotes), then edited for consistency of vocabulary with `SKILL.md`. Reference 00, 11 and `SKILL.md` are original synthesis; 03 and 10 are grounded distillations plus original checklists.
