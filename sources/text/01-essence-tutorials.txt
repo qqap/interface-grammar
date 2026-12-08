@@ -1,0 +1,1332 @@
+The Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Concept criteria: what's a concept?
+September 11, 2023
+ · 8 min · Daniel Jackson | 
+Comments
+Two sides of a coin
+
+The key to concept design is, perhaps not surprisingly, the idea of concepts. A concept is two things at once. On the one hand, a “concept” means you’d expect it to mean: a mental construct that you need to understand to be able to use an app effectively. So you might that to use Photoshop you need to understand the “concept of a layer”; to use Facebook you need to understand the “concept of friending”; and so on. But if concepts were just vague mental constructs, there wouldn’t be much you could do with them.
+
+On the other hand, a concept is a coherent unit of functionality. In this sense, concepts belong to the long line of modularity mechanisms in software that include procedures, classes, abstract data types, processes, and so on.
+
+The novelty of concepts comes in part from the way in which these two views are aligned. The concept as a mental construct is the same concept as the functional unit. The alignment of these two makes concepts a little unusual when viewed through these two perspectives.
+
+A new kind of mental construct
+
+Because the concept as a mental construct corresponds to a unit of function, it is inherently dynamic. Many people think of concepts as static, often as a form of classification in which a concept (“pond”, say) is defined as a set of objects (bodies of water, say) that have certain properties (small, still, land-based, etc). In concept design, however, concepts are defined by their dynamic behavior. A restaurant reservation isn’t a category of things in the world that you’d identify by classifying all possible things (dogs, car dealerships, headaches, etc) and then rejecting the ones that don’t match. Imagine a Martian appearing on Earth and asking you to explain what a restaurant reservation is. You wouldn’t explain how to distinguish one from other things (a social security number, a tax return). You’d explain it by saying what it’s for (to help diners so they can be confident a table will be available, and to help restaurant owners fill their tables) and how to use (call the restaurant, pick an available time, and then turn up at that time).
+
+Three parts
+
+This explanation has demonstrated three essential parts of a concept: the name (“restaurant reservation”), the purpose (ensuring a table will be available) and the operational principle (picking a time in advance and turning up at that time).
+
+A new kind of functional unit
+
+Just as the requirement to correspond to functionality makes a concept an unusual kind of mental construct, so the requirement to a mental construct makes a concept an unusual kind of functional unit. Most importantly, a mental construct has to be understandable without reference to other mental constructs. This property of independence is what makes mental constructs understandable.
+
+For example, the concept of a “comment” in a social media app is easy to understand because you don’t need to know anything else. The purpose is for people to share their reactions to particular artifacts, and the operational principle is simply that you pick your artifact, write your thoughts, and they then appear associated with the artifact.
+
+In practice of course that artifact that the comment is about will be a social media post, or perhaps a reply, or maybe even another comment. But you don’t need to know that to understand what the concept of a “comment” means; the concept is independent of whatever it’s attached to. In computer science lingo, the concept is “polymorphic.”
+
+Why go to the trouble? The reason for defining concepts this way isn’t just to align the mental model and functional units views. It’s that the properties concepts end up having make them a particularly way to modularized function. In particular, the independence of concepts makes them more likely to be reusable in different contexts, not only at the design level but at the implementation level too.
+
+Concept Criteria
+Uses of criteria
+
+A more comprehensive list of criteria can be given for distinguishing concepts from other things. These criteria are useful for a variety of purposes:
+
+When learning concept design, they help you understand the difference between concepts and other kinds of software notions (such as entities, classes, features, microservices, etc).
+When analyzing an application, they help you identify coherent units of functionality that shape the app and characterize it.
+When designing an app, they help you recognize the larger units of functionality whose design can be pursued independently.
+The criteria
+
+Here is a list of criteria that every concept must satisfy:
+
+User facing. Concepts are always experienced by the user of an application. So the structures that are only internal to an application and are hidden from the user are not concepts. Of course an implementation structure may support a user-facing concept. And programmers themselves should be viewed as users when considering the design of an API.
+Semantic. Concepts are made of static and dynamic structures that are abstract and semantic in nature. A user interface widget is not a concept, nor is a color scheme or a UI skin.
+Independent. A concept can be understood by itself without reference to other concepts. In contrast to classes in OOP, there are no “dependencies” that link one concept to another and prevent the former from being used without the latter.
+Behavioral. Every concept has a behavior associated with it. Usually the behavior is quite simple. For example, in the upvoting concept, when people upvote items, the items with the most upvotes rise to the top of the ranking. Applications can have much more complex behaviors, of course, but these are often due to the interactions of many small concepts.
+Purposive. A concept serves a particular purpose that is intelligible to its users and that brings real value by itself. Something pretending to be a purpose may just be a role played in a larger context. For example, the concept of a social security number has the purpose of allowing the government to associate pensions with individuals. The action of obtaining a social security number may seem at first to have a purpose (“getting a social security number”?) but on reflection you’ll realize that’s just a role it plays in the larger concept, and by itself it delivers no real value.
+End-to-end. A criterion related to being purposive and independent is that a concept’s functionality must be end-to-end. A user authentication concept, for example, couldn’t include actions for registering an account but not also include the authentication action itself. (To check that a concept is end-to-end, try writing an operational principle, and if it takes the form “when this action happens, the state is updated in this way” you’ll know something is missing.)
+Familiar. Most concepts are familiar to users. This is what makes it possible for users to start using a new app without reading a manual. Of course an app can have new concepts, but novelty can come even more a new combination of old concepts, or subtle adjustments to them. The key concepts used in social media (post, friend/follow, upvote, reply, comment, hashtag, etc) appear in almost an identical form in every app (Facebook, Twitter/X, Instagram), albeit with some small variations that may have significant impacts on usage (such as Instagram’s better support for images, or Twitter/X’s restricted post length).
+Reusable. As a consequence of many of these criteria (being purposive, embodying end-to-end functionality, independence, etc), concepts are often reusable in different contexts. For example, Zoom introduced the concept of a meeting identifier (whose purpose was to allow parties to join a meeting without requiring each participant to be called), but it was eventually copied by Google Meet and Microsoft Teams.
+Distinctions
+
+We can apply these criteria to distinguish concepts from some other software constructs:
+
+Classes. Classes in OOP (and similarly abstract data types) are not generally user-facing, and are rarely independent.
+Features. Application features are indeed user facing, but they are usually not independent. Typically a feature is defined in terms of some base functionality; without that, the feature may be hard to understand. For example, one feature of Instagram is that “accounts can be made private”; from a concept design point of view, this is an augmentation of the follower concept with an approval mechanism that some users can elect to use.
+User stories. In agile development, user stories are a popular way to organize requirements. A single user story, however, may not be end-to-end (or purposive). For example, the story “As a teacher, I would like to record which students in my class are present today” does not, by itself, bring any value. From a concept design point of view, the concept might be attendance, and it would cover not only daily entry of attendance data but also end-of-term summaries, and perhaps also repeated absence warnings, etc. Because user stories are not end-to-end, I am concerned that they cannot be properly evaluated and so are not appropriate increments of functionality for implementation.
+Microservices. Microservices are a popular way to structure large applications. But because they aggregate many distinct pieces of functionality with distinct purposes, and because they are not generally independent of one another, they are not usually reusable either.
+« PREV
+Concept state
+NEXT »
+Concept composition and sync
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Concept dependencies and subsets
+September 11, 2023
+ · 10 min · Daniel Jackson | 
+Comments
+An idea you need to know
+
+One of the most important and useful ideas in software also happens to be one of the least well known. It was introduced in a paper that David Parnas wrote in 1979, entitled Designing Software for Ease of Extension and Contraction.
+
+Program families. Following on from an earlier paper that introduced the idea of “program families”—that when you design software you should realize that you’re designing a whole family of programs, not just one—this paper addresses the question of how to do this. How do you come up with one design that can be easily extended (by adding new functionality) or contracted (by removing functionality)?
+
+Four flaws. Parnas starts with four flaws that make programs hard to extend or contract. Two are particularly relevant to concept design. One is having a component that serves two different functions. Concept design avoids this by demanding specificity: that each concept has only one purpose. The other is the presence of excessive dependencies. Concept design avoids this by requiring that there are no dependencies between concepts.
+
+The uses relation. Parnas then introduces his big idea as a way to address these problems. He calls it the “uses relation.” Today we’d call it a dependency diagram.
+
+A snarky remark. Even back in 1979, Parnas was aware of the fact that this idea was getting less attention than it deserved. He wrote rather snarkily:
+
+After studying a number of such systems, I have identified some simple concepts that can help programmers to design software so that subsets and extensions are more easily obtained. These concepts are simple if you think about software in the way suggested by this paper. Programmers do not commonly do so.
+
+In writing this post, I hope to do my part in putting this right, albeit 40 years later!
+
+Defining subsets
+
+The dependency diagram. Here’s the idea. Suppose our program has components A, B, C, D, etc. We draw a graph with components as nodes and an edge from one component x to another component y if any member of the program family that includes x must also include y.
+
+For example, in this diagram the edges from A to B and C mean that any program that includes A also includes B and C; and the edge from B to D means that any program including B includes D.
+
+This diagram now implicitly defines a collection of subsets corresponding to each of the programs that might be built. So one subset, for example, is the program that contains only D; another contains B and D. On the other hand, B and C do not form a legitimate program, because any program containing B must also contain D.
+
+Listing all the possible subsets, we get:
+
+{}, {C}, {D}, {B, D}, {C, D}, {B, C, D}, {A, B, C, D}
+
+
+(I’ve rather pedantically included the empty subset, since it obeys the rules, but admittedly it’s not a very useful program.)
+
+Concept subsets
+
+Let’s apply this idea to concepts. Suppose we have a social media app that has the following concepts:
+
+Post: share content with others
+Comment: share reactions to content
+Friend: limit access to your content
+User: authenticate a participant
+
+
+Now let’s construct the diagram by taking each of these concepts in turn and asking which other concepts it would require.
+
+This question is more subtle than it first appears to be, because it forces you to think about variants of a program that might be unfamiliar.
+
+So we start with Post. Now you might assume that a post needs a user to author it. But that’s not true. It would be perfectly possible to have an app in which someone can create a post (and even write in their name as the author) without any kind of user authentication. Admittedly, this might not work too well for a large-scale social media app, but it might be just fine for a noticeboard inside an organization. (A puzzle for curious readers: what would the consequences be of not having a User concept if the Post concept included an edit action?)
+
+The Comment concept is simpler. It clearly requires the Post concept, because if there are no posts, there’s nothing to comment on!
+
+How about Friend? You might imagine that Friend could be present without Post, in an app that lets you navigate a graph of friendships independently of any content. And indeed, that’s how friending worked in the earliest social media apps (notably Friendster).
+
+But the Friend concept that we’re familiar with (from Facebook) is a very different beast. Its purpose is to not support navigation through the graph of connections but to control access to content (and also to filter what content you see, although that’s arguably a different purpose that should be separated out). Moreover, if the Friend concept were to play the role it played in apps like Friendster, we’d need an additional concept to hold information about a user (such as Profile or HomePage), but no such concept is present in our design.
+
+Consequently, Friend must require Post, because without content there can be no access to control. Friend also requires User, because it can’t work without authors of posts being authenticated.
+
+Finally, User itself requires Friend, because without Friend there is no reason to include User.
+
+The resulting diagram looks like this:
+
+Using the dependency diagram
+
+So now you have a dependency diagram, what can you do with it?
+
+Clarifying the role of concepts. First, let’s recognize that the construction of the diagram alone forced us to think hard about the role the concepts play in our design. If we’d just thrown the concepts together and not considered their dependencies, we would surely have realized that Comment builds on Post, but we might not have understood how Friend and Post are related.
+
+Subsets: a family of programs. One dependence diagram defines a collection of possible subsets. For our social media app, we have the following subsets
+
+1. {Post}
+2. {Comment, Post}
+3. {User, Friend, Post}
+4. {User, Friend, Post, Comment}
+
+
+each corresponding to a different app: (1) a noticeboard app in which people can post anonymous or unauthenticated messages; (2) the same app with comments; (3) a rudimentary social media app with user authentication and a friend network; (4) the same app with comments.
+
+Explanation order. An advantage of using familiar concepts is that they don’t need to be explained to most users. But there will always be a need for training material that explains how to use an app, especially when the app is complex or contains novel concepts. Because concepts are freestanding and can be understood independently of one another, they can be presented separately.
+
+But if you’re explaining concepts in some order, or encouraging users to learn them in some order, the diagram can suggest orders that make the most sense. The rule is that if concept A requires concept B, you want to explain B before A. So that means that an order such as
+
+<Post, Comment, Friend>
+
+
+is good, but
+
+<Friend, Comment, Post>
+
+
+is less good, because the Friend concept isn’t motivated until you see Post (when you can explain that the idea is to share posts with your friends), and likewise Comment doesn’t make sense until you’ve seen Post.
+
+Note, by the way, that the mutual relationship between Friend and User means that there’s no order of one concept at a time that satisfies the rule: those two have to be explained together.
+
+Intrinsic dependencies
+
+Concrete descriptions. Let’s move to thinking of software components not in terms of abstract functionality but in terms of their description, whether some text describing a component at the design level, or some code that implements a component.
+
+Intrinsic dependencies. Now the possibility arises that a component contains an explicit reference to another component. At the abstract level, its design mentions the other component; or at the code level, it makes a call to it (for example). I call such a dependency an “intrinsic dependency” because it’s part of the component itself rather than a property of the overall design. When is such a dependency legitimate?
+
+Parnas’s rule. In his paper, Parnas gives the following rule: if a component A has an intrinsic dependency on a component B, then there should be no plausible subset that contains A but not B.
+
+That sounds complicated, but it’s really very simple. Putting it more simply:
+
+If you can’t use A without B, you should never want to use A without B.
+
+
+The uses relation. True confessions: Parnas doesn’t start with the interpretation of the diagram that I started with. In fact, he follows exactly the reverse path. He suggests that you construct a “uses relation” with an edge from A to B whenever A uses B (that is, has an intrinsic dependency on it). The diagram you obtain from this then defines the subsets that are actually possible; you then check it to see if they are desirable (or more accurately that some important subsets are not possible).
+
+Example of bad code. For example, suppose we were building our social media app in an object-oriented style, and we defined two classes Post and Comment that implemented those concepts. Now suppose that each post contained a list of the associated comments:
+
+class Post {
+  List<Comment> comments;
+  ...
+  }
+
+
+This is, in fact, the way many inexperienced programmers might write this code. Notice that this introduces an intrinsic dependency of Post on Comment. According to Parnas’s rule, that means there should be no variant of the app in which there are posts but no comments.
+
+Clearly that’s absurd! The intrinsic dependency is exactly the wrong way round. If there were to be a dependency, it should be of Comment on Post, and not Post on Comment.
+
+Unfortunately, achieving that is not so easy in OOP. The problem is that dependencies tend to follow the direction of data navigation, and since the programmer will likely want to go from a post to its associated comments (so they can displayed along with the post), the dependency goes in that direction too.
+
+There are various ways around this in OOP, but that’s another subject. So I’ll just point out here that the problem doesn’t arise in a relational setting, in which the Post and Comment concepts are implemented as modules each with their own database tables. The Comment concept can then hold a table mapping posts to comments, and navigating from a post to its comments just involves performing a relational join.
+
+Applying this to concepts. Back to concepts. Unlike many other kinds of software modules, concepts are always independent, so there are no intrinsic dependencies. That’s why I started with subset interpretation of the dependency diagram: it’s the only one that matters.
+
+Independent? What?. Aren’t I contradicting myself? I’ve just said that concepts are always mutually independent, but doesn’t the dependency diagram show dependencies? The resolution of this apparent contradiction is that we’re talking about two different kinds of dependencies. Concepts have no intrinsic dependencies, but they have dependencies in the context of the application design.
+
+So the Comment concept has no intrinsic dependence on the Post. To understand comments, you don’t need to know about posts. This is achieved by describing the Comment concept generically in terms of some arbitrary targets that comments can point to; they could be posts, but they could also be newspaper columns or answers in a Q&A forum. In computer science lingo, Comment is polymorphic.
+
+But in the context of our social media app, including the Comment concept makes no sense without the Post concept, because there aren’t any other suitable targets for the comments. So there is an extrinsic dependency of Comment on Post, but not an intrinsic one.
+
+A parting thought. Lest you imagine that intrinsic dependencies are simple, let me make your life a bit harder. When you try to pin down exactly what it means for one component to “use” another, most simple attempts fail. You might start by saying that A uses B if A makes a call to B. But then a round-robin scheduler that calls each of its tasks in turn “uses” those tasks (even though it’s actually the tasks that depend on the scheduler). In a paper I wrote with Jimmy Koppel, we present a collection of such puzzles, and suggest some ideas for a more robust notion of intrinsic dependency.
+
+« PREV
+Concept composition and sync
+NEXT »
+Concept modularity
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Concept modularity
+September 22, 2022
+ · 12 min · Daniel Jackson | 
+Comments
+Why modularity matters
+
+To see why modularity is so critical in software design, consider what goes wrong when it’s missing.
+
+For the programmer, life becomes miserable. Whenever you need to understand or modify some piece of functionality, there’s no single place in the code to go to, and you may have to visit many widely separated locations (and just finding them can be a major challenge). Even removing (let alone adding) functionality is hard, because the parts of the codebase are all interconnected in subtle ways, and taking anything away risks breaking the parts that remain.
+
+For the user, things are bad too. It’s possible that the code has no modularity but that, viewed from the user’s perspective, the app is perfectly modular. But this is unlikely, and poor modularity in the code is usually reflects a lack of structure in the app’s functionality. Consequently, users have trouble understanding how the software works, because the individual functions aren’t separable. Everything is interconnected, and to understand one part you have to understand another, and then another…
+
+Modularity: the holy grail of software
+
+Not surprisingly, then, achieving modularity has been a central goal of programming practice, and a primary motivation in software engineering and programming language research for decades.
+
+We’ve invented a host of new abstractions (functions, closures, abstract types, objects/classes, streams, etc), new programming paradigms (functional, object-oriented, aspect-oriented, subject-oriented, role-oriented, process-oriented, reactive, prototype-based, actor-based, …), principles (information hiding, representation independence, the Liskov substitution principle, the Law of Demeter), and patterns (for object-oriented code, enterprise architectures and more)—all of which are motivated by improvements in modularity.
+
+And it’s not just in software; modularity may be the most valuable asset in design.
+
+Where concept design comes in
+
+The new idea in concept design is that modularity is born not in the code, but in the function of the software. If you can structure an app’s functionality in a modular way, then you can carry over that modularity to the code.
+
+And because the function is modular, users will be able to understand it in a modular way. This is essential for usability, because it lets users learn how to use an app in pieces incrementally, and reuse their knowledge across systems.
+
+A concept is a bundling of functionality that meets three modularity criteria:
+
+Specificity: The concept fulfills a specific purpose that brings real value to the user, and does not mix, multiple separable purposes.
+Completeness: The concept’s functionality meets its purpose fully.
+Independence: The concept stands by itself, without reference to other concepts.
+
+Let’s now look at each of these criteria in turn, see why they’re needed, how they might be violated, and what you have to do make them hold.
+
+Specificity
+
+Having a specific purpose includes having enough function to bring real value, but not so much that separable purposes are being mixed.
+
+For example, consider a User concept whose purpose is to provide authentication of users. Almost all web-based apps include this concept. Suppose the concept just included registration, in which a user creates an identity by providing a username and a password.
+
+This might be regarded as a reasonable increment of functionality in some approaches. As a user story, it might be expressed like this: “As a customer, I can create register as a user so that I can go shopping.”
+
+But in fact registering brings no real value to the user, because without the functionality associated with the subsequent authentication check, registration does nothing useful. The value that the user receives (which is more about other users bring prevented from acting on their behalf) is provided by the authentication mechanism in its entirety. So the purpose must be user authentication, and not user registration alone.
+
+This would be apparent if you tried to write an operational principle:
+
+concept User
+purpose
+  help users register for services
+principle
+  after a user registers... ???
+actions
+  register (name, password: String, out u: User)
+
+
+There’s no way to complete the scenario because there aren’t any other actions to include! And when you start trying to figure out what action you might add, you’ll see that the one you need is the authentication checking action.
+
+You might be tempted to expand the purpose to include all user-specific settings. For example, perhaps each user has a display name, and an avatar. These are not relevant to the purpose of authentication, however; they serve a different purpose (letting users choose how to present their identities to others), and should be part of a different concept.
+
+Ensuring that a concept has a single, specific purpose makes it more understandable. If User included the avatar feature, you might start wondering whether that plays a role in authentication somehow. And it makes it more reusable by unbundling features: you might want authentication without avatars, for example.
+
+In practice, formulating a suitably narrow purpose can be tricky, and often the easiest way to do it is to consider which particular features would be included in the concept’s functionality. Then, as you realize that certain features should be included (both registering and checking) and that others should be excluded (display names and avatars), you can refine your purpose accordingly (in this case, that the purpose is simply authentication and nothing more).
+
+Completeness
+
+Completeness just means that the concept includes all the functionality needed to fulfill the purpose. So if the purpose of User is authentication, then offering registering without checking is obviously insufficient.
+
+A concept may fail to be complete for more subtle reasons. Suppose our User concept supported checking by offering an action that, given a user id, username and password, returns an indication of whether or not the username and password are correct for that user. This design fails to fulfill the purpose completely, because when the check is applied, the identity of the purported user isn’t known! Instead, the concept must include a lookup, for example by having the action take the username and password and return the user identity (if a matching one exists).
+
+This example might seem silly and pedantic, but it illustrates a key difference between concepts and classes in object-oriented languages. In an object-oriented implementation of user authentication, you might have a User class with each instance holding a username and password. The functionality I just mentioned would be exactly what such a class provides, and it wouldn’t support the lookup. For that, you’d need to add a static component to the class that maps usernames to User objects. Using static state isn’t really in the spirit of object-oriented programming through, so you might instead create a Registry class each instance of which holds such a mapping. Thus a single concept becomes several classes that are tightly coupled together.
+
+Finally, it’s worth noting that completeness only means that the purpose is minimally satisfied. There are always additional features that might be desirable; for example, it would be useful for users to be able to change their passwords (and even their usernames).
+
+Being complete ensures that all the functionality associated with the concept’s purpose is in one place, encapsulated within the concept.
+
+Independence
+
+A concept not only has to meet its purpose completely, but it has to do it without the help of other concepts.
+
+Recognizing that storing and checking passwords involves some non-trivial functionality (notably encrypting and salting), you might think to put it in its own concept.
+
+That would be mistake, however. First, encrypting and salting passwords is not user-facing functionality, so it doesn’t make a good concept. Second, suppose you did factor it out, say into a Password concept, assuming the User concept could delegate some functionality to it. Now your User concept would fail the independence test, since it would require the Password concept to operate.
+
+Concepts have no dependencies of this sort, and have to self-contained. As a result a concept can’t fail because of a bug in another concept, and functionality is truly localized.
+
+You may wonder whether this rule undermines some modularity in the code. It doesn’t, because nothing prevents you from implementing password salting and encryption in a separate module, which can be one of several modules realizing the concept.
+
+Concept implementations will also inevitably depend on libraries for general services (such as string manipulation, arithmetic, file management, etc). So concept structuring won’t spare you entirely from the problem that fixing a bug in a function may require looking in multiple places. For example, your password encryption might fail because of a bug in a mathematical library.
+
+But, in contrast to conventional design approaches, there won’t be pieces of connected functionality at the same level in scattered locations (for example, passwords being encrypted in one place and decrypted in another, far away).
+
+Genericity
+
+A concept may be functionally independent of other concepts while still mentioning them in its design.
+
+Here, for example is a very rudimentary Email concept:
+
+concept Email
+  purpose exchange of messages
+  principle
+    after a user sends a message to another user,
+    they can receive that message
+  state
+    from, to: Msg -> one User
+    body: Msg -> one String
+  actions
+    send (from, to: User, body: String, out m: Msg)
+    recv (u: User, m: Msg)
+
+
+This is obviously very simplified; the state is a global set of messages each of which is associated with the users it’s from and to, and some body. A more realistic description might include state components for holding sent and received messages, and an explicit system action for transferring messages from one to the other.
+
+Here’s another concept, commonly used in mail clients:
+
+concept Label
+  purpose organize and filter messages
+  principle after adding a label to a message m, 
+  if you get messages with that label, the message m will be included in the results
+  state
+    labels: Msg -> set String
+  actions
+    addLabel (msg: Msg, l: String)
+    // return messages that have all labels in ls
+    getMessages (ls: set String, out msgs: set Msg)
+
+
+Again, this is obviously simplified: the concept would usually support rich queries over label combinations.
+
+Notice that the Label concept appears to depend on the Email concept, because it mentions the Msg type that it generates. But if you think about the behavior of Label, since it involves only the identity of the messages (and not their content), the fact that the labeled items are messages is completely irrelevant. It matters only in understanding the role that the concept plays in the application as a whole.
+
+So to make this clear and improve the concept, we can eliminate the reference to messages, and make it generic over some unspecified Item type:
+
+concept Label [Item]
+  purpose organize and filter items
+  principle after adding a label to an item i, 
+  if you get items with that label, the item i will be included in the results
+  state
+    labels: Item -> set String
+  actions
+    addLabel (i: Item, l: String)
+    // return items that have all labels in ls
+    getItems (ls: set String, out items: set Item)
+
+
+This is much better because it makes it clear that Label is a more general concept that allows the organization and filtering of any kind of item.
+
+More subtly, our Email concept has the same problem, because it refers to the type User, which presumably is the type of user objects generated by our User concept. But again, the concept does not depend on the user objects having any particular properties, so we can make the User type a parameter:
+
+concept Email [User]
+
+
+In this case, we could keep the references to “users” in the description of the concept, but if we wanted to be really pedantic we could replace it by a name (such as Principal or Account) that makes it clearer that a human user might not be involved.
+
+With all these generic concepts in hand, to describe our application we need to instantiate the type parameters:
+
+app EmailClient
+includes
+  User
+  Email [User.User]
+  Label [Email.Msg]
+
+
+This says that the type of users in the Email concept will be the User type from the User concept, and the type of the targets in the Label concept will be the Msg type from the Email concept.
+
+Permutation invariant: for experts
+
+We can make precise this idea that a type is generic with the notion of permutation invariance. Suppose there is some execution of the concept comprising a sequence of actions interleaved with the resulting states. Now imagine taking the elements of the set in a given type, for example all the user objects in the set User, and permuting them, swapping u0 and u1, swapping u2 and u5, and so on. If you applied this permutation to the execution, would the result also be a valid execution? This is just a fancy way of saying that all that matters is the identity of the objects. If the answer is yes, then this permuted type is being treated generically.
+
+This reasoning will tell you that the Msg type in Label and the User type in Email are generic. But it will also tell you that the String type in both concepts is generic! That’s because the concepts don’t do any string-specific operations: they just store the strings. So the Email concept, for example, could be written even more generically like this
+
+concept Email [User, Content]
+  purpose exchange of messages
+  principle
+    after a user sends a message to another user,
+    they can receive that message
+  state
+    from, to: Msg -> one User
+    body: Msg -> one Content
+  actions
+    send (from, to: User, body: Content, out m: Msg)
+    recv (u: User, m: Msg)
+
+
+making it clear that the concept works with any kind of content. For email this might seem a bit artificial, since email messages are always textual, But for a social media post concept the genericity is more important (since a post’s body might be text, image or a combination), and factoring out the content into specialized concepts (such as a concept for creating and formatting rich text) would be helpful.
+
+Wow, this is hard!
+
+This may seem pretty challenging to you. And you’d be right. Designing modular concepts is not at all easy. But that’s because design is hard, and it’s even harder when you’re trying to be modular.
+
+With practice, you’ll develop this skill. You’ll see immediately when a concept isn’t modular and what you need to do to fix it. And you’ll begin to think naturally in terms of modular concepts.
+
+And it’s worth the effort! Your designs will be more understandable, more focused and more … well, modular. When you come to implement them, you’ll be able to translate them very directly into code and you’ll be unlikely to hit structural obstacles. And you’ll be spared all the refactoring that is often needed when programmers build an app before they’ve really understood what they’re trying to do.
+
+« PREV
+Concept dependencies and subsets
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Operational principles
+August 2, 2022
+ · 11 min · Daniel Jackson | 
+Comments
+
+A compelling way to explain how something works is to tell a story. Not any story, but a kind of defining story that shows, through a typical scenario, why the thing is useful and fulfills its purpose.
+
+The Minuteman Library Network, for example, offers a wonderful service. If I request a book, then when it becomes available at my local library, I get an email notifying me that it’s ready to be picked up.
+
+Note the form this scenario takes: if you perform some actions, then some result occurs that fulfills a useful purpose. Many kinds of mechanism can be described in this way:
+
+If you make social security payments every month while you work, then you will receive a basic income from the government after you retire.
+If you insert a slice of bread into the toaster and press down the lever, then a few minutes later the lever will pop up and your bread will be toast.
+If you become someone’s friend and they then publish an item, you will be able to view it.
+
+One reason that scenarios are so compelling is that we observe them all around us. Using an elevator is actually quite complicated, but we learned how to do it by watching other people. Many people haven’t yet learned how to use Schindler’s PORT elevator, so the story needs to be told explicitly:
+
+Enter the floor you want to go to on the keypad and note the elevator number that is subsequently displayed; now wait for the elevator with that number, and it will stop at your floor.
+
+Each concept has one or more such stories that explain how to use the concept, and show that the concept fulfills its purpose. I call such a story an operational principle (OP), a term introduced by the chemist philosopher Michael Polanyi and made known to the software world by my father Michael Jackson.
+
+Use cases, OPs and snooze alarms
+
+Because an OP is a scenario, you might confuse it with a use case. But these are very different things. Use cases are for specifying the requirements of a software system, so even a simple system will have a large number of use cases, covering not only ones in which the user succeeds but also those in which the user fails.
+
+In contrast, the OPs of a concept aren’t intended to specify it fully, so they can be few and brief. The OPs characterize a concept’s essential behavior, explaining how it works and fulfills its intended purpose. All details that are not fundamental to the design are left unspecified.
+
+Consider a digital snooze alarm clock. The first OP is this:
+
+If you set the alarm for a given time, and turn the alarm on, then when that time comes around, the alarm will ring (for some fixed time or until you turn it off).
+
+We can add a second OP to explain the snooze function:
+
+When the alarm starts ringing, you can press the snooze button, and it will stop ringing and start ringing again after some fixed time, and you can then turn it off.
+
+These OPs tell you enough to use the alarm clock, and they justify its design. But they barely begin to answer all the questions you might have about the details of its behavior. What happens if you press the snooze button again? If you turn the alarm off after pressing the snooze button but before the alarm rings again?
+
+Of course the designer will have to answer all these questions in a reasonable way, but they’re not the essence of the design. That doesn’t mean that we won’t come across additional scenarios that matter enough to be recorded as OPs. This one, for example:
+
+If you set the alarm for a given time, do any sequence of actions except for setting the time, and then turn the alarm on, then it will ring when the given time comes around.
+
+This ensures that when you set the alarm time it “sticks” from day to day, and snoozing (in particular) won’t change it. It’s not the only possible design. You could imagine a clock that resets the alarm time to 8:05am if it was set previously to 8:00am and then snoozed.
+
+Specifying full behavior
+
+So if the OP doesn’t fully specify the behavior of a concept, how do you do that? I’ll cover that in detail in another post, but here’s the idea. In short, you define the state of the concept and then define the effect of each action on the state (just like writing high-level code):
+
+state
+  alarmTime, ringTime, now: Time
+  on: Bool
+  ringing: Bool = on && 0 < (ringTime - now) < RINGT
+
+actions	
+  setAlarmTime (t: Time)
+    alarmTime := t
+  tick (t: Time)
+    now := t
+  alarmOn ()
+    on := true; ringTime := alarmTime
+  alarmOff ()
+    on := false;
+  snooze ()
+    if ringing
+      ringTime := ringTime + SNOOZET
+
+
+Notes. The alarm is defined to ring for a time RINGT after it goes off and to snooze for a time SNOOZET. The passage of time is modeled explicitly by an action that updates the current time.
+
+Exercises for the reader. (1) How must SNOOZET be related to RINGT, and why? (2) What happens if you set the alarm time to just before the current time?
+
+If what you’re trying to do is fully specify a concept’s behavior, this kind of state machine model is the way to go. It’s much more succinct than scenarios (and so better than use cases, in my view, in this role).
+
+But OPs offer something else. In a technical sense, you can infer all scenarios from the state machine, but that doesn’t mean you can make sense of them. To understand the snooze function you need to know how it’s typically used: the alarm rings, you press snooze and then it rings again a bit later.
+
+So the OP helps by distinguishing the archetypal scenario from other scenarios that are equally plausible (in terms of the state machine) but play no role in explaining the concept’s purpose. For example, you can let the alarm ring until just before the moment at which it switches off and press snooze then. This scenario is as valid (to the state machine) as our first OP (in which you press snooze when it starts ringing) but it’s not helpful in understanding why the snooze function was invented.
+
+How many OPs?
+
+A simple concept may have just one OP. Here’s an example of a concept whose OP is almost too trivial to explain:
+
+Comment. If you add a comment to an item, then the comment will appear in the list of comments displayed with it.
+
+Some concepts, though, need two or more OPs to explain their essential functionality:
+
+Trash. (1) If you delete a file, you can then restore it by moving it out of the trash. (2) If you delete a file and then empty the trash, the file is gone forever and its storage space can be reused.
+Password. (1) If you register with a user name and password, and then you login with that same user name and password, you will be authenticated as the user who registered (that is, able to act in their name). (2) If you register with a username and password, and then you login with that same username but a different password, you will not be authenticated.
+Personal access token (PAT). (1) If you create an access token for a resource and pass it to another user, then that user can enter the token string and obtain access. (2) If you create an access token, pass it to another user, and then revoke it, the other user will not be able to access the resource with it.
+
+It’s not unusual for a more elaborate OP to be the one that actually motivates the concept design. For the PAT concept, it’s the revocation that’s the essence: without it, a simple password would do.
+
+Generic and context-specific OPs
+
+Most concepts are generic, which means that they can be instantiated in different contexts, applying to different kinds of objects. The Trash concept, for example, can be applied to files and folders in a file system; or to messages in an email client; or to photos in a catalog.
+
+When writing an OP as part of a concept design, you’ll have to decide whether to write it in a generic form, or instantiated for the context at hand. My recommendation is that you write it initially in its instantiated, more concrete form, as this will let you assess more easily whether the concept will provide the value that’s expected. Then, once you’re happy that the concept is the right one, you can reformulate it in a more generic way to gain the benefit of a simpler and more flexible concept, and to ensure that you haven’t specialized the concept in some way that will make it unfamiliar.
+
+Here’s an example. Suppose you’re designing an email client, and realize that it would be convenient if the app were to automatically complete email addresses when they are typed in to the to or cc fields. You might start with an OP like this:
+
+PreviousRecipientCompletion. After you have sent emails to a variety of addresses, each time you send an email and start to type an address, the app automatically suggests a completion based on the addresses previously used.
+
+Having written this, you realize there is nothing email-specific about this; this is just a simplified form of a generic concept:
+
+Autocompletion. When you start typing a string, the system suggests suffixes that would extend the string to one that appears in a predefined dictionary, or to one that you previously typed.
+Purposes, not user goals
+
+The design of a concept is driven by some purpose that the concept fulfills. In some cases, this purpose is aligned with a simple user goal. The purpose of the TextMessage concept is to convey messages between users; a user following the OP (if you send a message to another user, then they will receive it) has the simple goal of conveying a single message.
+
+In general, however, user goals are not so easily aligned with purposes. A user always has some motivation to perform some action or sequence of actions, but the motivation is often inchoate and not worth dwelling on in the design process.
+
+The purpose of the Password concept, for example, is to authenticate users. Neither the user who successfully logs in nor the user who fails has a goal that fully matches this purpose, whose essence is to distinguish the two cases.
+
+One of the risks of focusing on user goals is that it becomes tempting to articulate shorter scenarios that have no relationship to the purpose at all. There’s no point writing a scenario for registering a password, for example. It provides no value in itself to the user, and matters only in the context of the OP in which it’s followed by a successful (or unsuccessful) login.
+
+OPs with multiple users
+
+Another reason an OP might have no user goal is that the purpose involves collaboration of multiple users. The purpose of Upvote is to let users rank items by their popularity. When you as a user give a thumbs-up to an item, you’re not fulfilling a goal worth articulating, but simply contributing to a larger communal purpose. The OP for Upvote must include upvotes by multiple users on multiple items, to illustrate the key idea that the ranking of items depends on the number of upvotes they receive.
+
+The danger of “secondary” goals
+
+One final problem with goals: they encourage you to think that some goals are primary and others secondary. But it may well be the supposedly secondary goal that motivates the design of the concept.
+
+Take the ShoppingCart concept, for example. You might be tempted to label as primary the OP in which a user adds an item and checks out immediately (thus buying the item in the most efficient way), and label as secondary the OPs in which the user adds multiple items, or adds and then removes items.
+
+But just as the purpose of the Trash concept is not deletion but undeletion, which is illustrated by the OP in which an item is deleted and then restored, so the purpose of ShoppingCart is to allow items to be selected for purchase without commitment. If it were merely to make it easy to buy items, a different, simpler concept would suffice (such as Amazon’s one-click BuyNow).
+
+Writing good OPs
+
+OPs offer a lightweight and provocative way to explore a new design or record an existing one. Here are some tips on writing good OPs.
+
+Purpose. Have the concept purpose in mind: that the purpose of Trash is undeletion (and not deletion), or that the purpose of Password is authentication (and not creating accounts or anything like that).
+Full history. Remember to include a long enough history of actions to demonstrate the purpose. Registering a password is useless by itself; it only becomes interesting when you log in later.
+One concept. If your OP looks complicated, you may be mixing the OPs of distinct concepts. A scenario in which a user logs in, views a friend’s post and then comments on it involves at least three concepts (Password, Friend, Comment).
+Actions not buttons. Write the OP in terms of the actions and states that form the concept (and the user’s mental model), not the realization of the concept in the user interface. So keep out details of UI buttons and views, and avoid especially breaking a single action (such as a login attempt) into multiple steps (enter name, enter password, press submit).
+« PREV
+Software = concepts
+NEXT »
+Concept purposes
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Concept purposes
+September 11, 2023
+ · 7 min · Daniel Jackson | 
+Comments
+The role of purposes
+
+From what to why. The beginning of wisdom for a designer is to stop asking “what?” and start asking “why?”.
+
+This applies at every level. You can ask “what application shall I design?”. But a better question is “why would I design that?”. And at a finer grain, the question “what features should my app have?” gives way to “why should my app have these particular features?”.
+
+Granular justifications. Software designs are always taught to think about the purpose of the product as a whole: who it serves, and what value it delivers. This is an essential part of needfinding (as it’s called in the HCI community) or requirements analysis (as it’s called by software engineers).
+
+But they’re rarely taught to justify the elements of their designs. Instead, a designer will often assemble an elaborate array of functions and will ask only whether the totality of the design meets the users’ needs. No case is made for each individual element; it’s included just because it’s part of the overall design. The result of this is a lot of functionality that is poorly targeted, or worse, unnecessary.
+
+The alternative is that each element of functionality gets its own justification. But what’s an element? Do we have to explicitly justify every line of code?
+
+Concept purposes. In concept design, each concept is given a justification called a purpose. You might sometimes find it helpful to record justifications for smaller elements (such as the actions of a concept), but in practice that’s too much work, and justifying entire concepts is good enough.
+
+A rationale for existing. A concept purpose is an explanation of why the concept exists; it’s the rationale for going to the trouble of designing it, or when the concept already exists, the rationale for including it. This is critical input to the designer’s decision of whether including the concept is worth the cost (in design, implementation, user interface complexity, etc).
+
+Knowing why. The concept purpose is useful to the user too. Knowing why a piece of functionality exists is usually the first thing a user needs to understand, before they even consider how to use it.
+
+Example: Melania Trump’s mistake. In my book I tell the story of how Melania Trump “favorited” a tweet that made fun of her husband. She presumably thought that this would save the tweet for her privately; unfortunately, her action made public that she had “liked” the tweet. Her mistake was understandable, because Twitter’s explanation of the Favorite concept didn’t explain what it was for, so she confused what was essentially an Upvote concept for a Bookmark concept (which in fact was missing, and added to Twitter later).
+Some examples of purposes
+
+Articulating the purpose of a concept can be hard, but the effort pays off in deeper understanding and making the design work that follows more effective (because you know what you’re really trying to do).
+
+Here are some examples of purposes for familiar concepts:
+
+Trash. The purpose of the Trash concept, introduced originally in the Apple Macintosh in 1984, is not to make deletion easy. On the contrary, its purpose is to allow undeletion.
+Style. The purpose of the Style concept, widely used in all desktop publishing tools and word processors, is not to let you change the typographic settings of a piece of text; the Format concept is sufficient for that. Its purpose is to help you keep a document consistent by changing the formatting of a whole collection of paragraphs (eg, all the headings) in one go.
+Notification. The purpose of the Notification concept in social media apps is to draw your attention to activity that may be of interest. At least, that was the original purpose, and that’s the purpose that most users would like it to have. Unfortunately, in many cases its purpose seems to be to increase user engagement by drawing users back to the app even when there is nothing of value for them there.
+AuthenticationToken. This purpose of this concept, used for example by OAuth and many other schemes, is to allow users to grant access to some resource in some service (for example, the contacts in your Gmail account) to different parties. The idea is that each party gets a different token, so the user can revoke access for one party without revoking it for another.
+Criteria for good purposes
+
+What makes a good purpose definition for a concept? Here are some criteria:
+
+Need-focused. The purpose should be stated in terms of the needs of the user. For example, the purpose of the Upvote concept should not be to “express your approval of an item” since that has no tangible benefit; a better purpose might be to “use crowd-sourced approval to rank items.”
+Specific. The purpose should be specific to the design of the concept at hand. For example, even though an Autocomplete concept in Gmail may make the app more attractive to consumers, it wouldn’t be useful to say that its purpose is to “increase the Gmail user base” since presumably all concepts have that goal. A better purpose might be “to save the user typing effort.”
+Evaluable. A purpose should be a yardstick against which to measure a concept design. For example, a good purpose for the Trash concept is “to allow undeletion.” The apparently similar purpose “to prevent accidental deletion” is not good because evaluating the concept design against that goal would require all kinds of assumptions about user behavior.
+Concept specificity
+
+Obviously, a concept should have at least one purpose. If it has no purpose, there’s no reason for it to exist.
+
+More controversially, a concept should have at most one purpose. This might seem strange, especially since some people think that a good design decision solves multiple problems at once (or feeds many birds with one scone, as the politically correct version of the old adage goes).
+
+In fact, this is a misconception, and rigorously separating purposes so that each concept has only one purpose is the path to more flexible software. The chapter on specificity in my book has many examples of design flaws that arose because a concept was given more than one purpose.
+
+Example: Facebook’s Reaction concept. In Facebook, the Reaction concept is used both to register approval (for deciding which posts to include in users’ feeds) and to send an emotional reaction back to a post’s author. Users are especially confused by the fact that clicking on the angry emoticon is a positive upvote for a post. The entangling of purposes means that it’s not possible for a user to do one with the other: you can’t approve a post, for example, without conveying a reaction back to the author, or vice versa.
+Example: Facebook’s Friend concept. In Facebook, the Friend concept serves two purposes. One is to provide access control so you can limit who sees your posts. The other is to filter your own incoming content, so you can choose whose posts you want to see. (Arguably the design of the Feed concept has undermined this second purpose, but that’s another matter.) These two purposes are not always in alignment; you might want to see someone’s posts but not share yours with them, or vice versa.
+
+Avoiding having more than one purpose for a design component is an idea that appears in many different domains. Programming advice often recommends that each function should do only one thing (and David Parnas identifies combining purposes in a single function as one of the main causes of a program not being amenable to extension or contraction). In mechanical engineering, ensuring that each design parameter corresponds to at most one functional requirement is one of the “axioms” of axiomatic design.
+
+« PREV
+Operational principles
+NEXT »
+Apps are state machines
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Concept state
+May 23, 2023
+ · 14 min · Daniel Jackson | 
+Comments
+Motivation: Defining Behavior
+
+The operational principle of a concept explains its archetypal behavior: how it’s typically used, and how it fulfills its purpose. But for a concept to be flexible and powerful, it should work in many different scenarios, so we need a way to pin down the behavior in detail.
+
+Using the notion of a state machine, we can define how a concept will behave in every possible situation. Then we can analyze the design to make sure that the behavior is always acceptable. And as we transition from design to code, the state machine provides an ideal stepping stone. The state of the state machine will become the state of the program and the actions of the state machine will become the functions of its API.
+
+A relational formulation of state is the best, in my view, because it is abstract enough to avoid making any premature implementation commitments, but at the same time is easily translated into code. For traditional or object-oriented data structures (in languages like JavaScript and Python) or collection databases (like Mongo.db), the translation is usually straightforward; for a relational database (where the state is defined by a schema in SQL) the translation is even easier.
+
+The Role of State
+
+Novices are sometimes confused about what the actual role of the state of a concept is. Part of the reason for the confusion is that state declarations are very similar to ontologies or knowledge graphs, and this encourages novices to think that the state should somehow embody everything that is known about the relevant objects in the domain and their relationships.
+
+But that’s a mistake. The state of a concept plays a very straightforward role, and that’s to determine what the concept remembers at runtime. The state is the concept’s memory. If some piece of information is needed in an action, then it will have to be in the memory; if it will never be needed, it shouldn’t be there, even if it’s interesting.
+
+For example, suppose we’re designing a concept called Group for messaging within a group of users. The state will certainly need to include which users belong to which groups, because there will be actions that depend on this (the action post for posting a message will likely check that the user is a member of the group they’re posting in). The state will also need to distinguish regular members of a group from the owner of the group, since some actions (such as approving new members) will only work for owners. Should the state also include the date at which a user joined a group? That would depend on the details of the behavior. If a user who joins a group can only see messages posted after they joined, the date will be necessary, since otherwise this check can’t be performed. But if a user can see all old messages, the date wouldn’t play a useful role, and can be omitted.
+
+This criterion of only including in a concept’s state what the concept behavior requires helps divide state up between concepts too. Suppose we’re designing an app for a lending library. We might have a Catalog concept for finding books, and a Hold concept for putting a hold on a book. Since the Hold concept seems to be about books, you might be tempted to include in its state things like the name of a book, or the email address of a user issuing a hold. But this would be a mistake: the Hold concept should support just the actions of creating and tracking holds on books, and for those functions it doesn’t need to know anything about a book except for its identity. The Catalog concept will contain information about a book, including its title. Likewise, the Hold concept will only need to know the identity of a user, and the user’s contact details will be stored in another concept.
+
+Defining State
+
+We’ll define the state of a concept as a series of variable declarations. Each variable will correspond to a set, or to a relation. A relation may map one set to another (in which case it’s called a binary relation), or may associate elements of more than two sets (in which case I call it a multirelation). If you think of a relation as a table, then a binary relation has two columns, and a multirelation has three or more. A set is just a table with one column, so it’s a relation too.
+
+This way of thinking about state is taken from the Alloy language, and we’ll use some basic Alloy-like syntax to define the relations.
+
+For example, suppose we are designing a concept called Invitation that captures the kind of functionality that appears in many apps in which one user can issue an invitation to another user, to be a friend, to access some files, or whatever. The state of the concept might include
+
+invited: User -> User
+
+
+which introduces a relation called invited between users. You can think of a relation like this in several ways: as a mapping from users to users which can be access by a lookup (where u.invited might represent the set of users invited by the user u), as a tuple set or predicate that contains the tuple (u1, u2) when user u1 has invited user u2; or as a table with two columns, with the understanding that the first column represents the inviting user and the second the invited user, and each row represents an invitation. These are all equivalent ways to view a relation.
+
+If we want to store the date on which invitation was issued, we could use a three-way relation:
+
+invited: User -> User -> one Date
+
+
+where (u1, u2, d) would be included when user u1 invited user u2 on date d. (The multiplicity keyword one says that each pair of users maps to a single date.)
+
+Another way to model this would be to introduce a set of invitation objects, and then we can define the date of an invitation and who it’s from and to as additional projections:
+
+from, to: Invitation -> one Person
+date: Invitation -> one Date
+
+
+As an example of a set declaration, we might have a set of pending invitations that have yet to be accepted:
+
+Pending: set Invitation
+
+
+Novices sometimes wonder why it’s preferable to use a set rather than a mapping to a boolean value. Why not, for example, represent the pending invitations as a relation like this?
+
+isPending : Invitation -> one Bool
+
+
+The answer is that it’s much easier to write relational expressions about the state using the set rather than the boolean function. For example, the set of users who have issued invitations that are pending can be written as Pending.from; to write this with the boolean function you’d need to construct a set comprehension with a formula.
+
+Also, introducing sets lets you include certain invariants in the declaration of the state. For example, suppose the Invitation concept includes a remind action which reminds a user who has received an invitation to accept or reject it, and this action is triggered some fixed time after the invitation is issued. We could represent the time for the reminder like this:
+
+remindOn: Pending -> one Date
+
+
+which says that each pending invitation has a reminder date. Without the Pending set, we’d need to associate the reminder date with all invitations:
+
+remindOn: Invitation -> lone Date
+
+
+which says that each invitation is associated with zero or one dates at which the reminder should occur. Because the declaration maps all invitations, not just pending invitations, we have to weaken the multiplicity from one to lone (zero or one), and the invariant that says that every pending invitation has a reminder date is no longer expressed.
+
+Diagram notation
+
+The relation declarations of the state can also be represented in a diagrammatic form. Here, for example, is a diagram for the Invitation concept:
+
+This kind of diagram is called an extended entity-relationship diagram. It’s “extended” because it lets you show that one set is a subset of another, in this case that the Pending invitations are a subset of all invitations.
+
+Note how the diagram expresses the constraint that only pending invitations have reminder dates. This kind of constraint requires subsets and can’t be expressed in standard entity-relationship diagrams.
+
+Principles
+
+Here are some principles to help you design the state of a concept:
+
+Sufficiency. The state must be rich enough to support the actions. Put another way, the concept must remember enough about actions in the past to be able to perform actions in the future correctly. Example: an Upvote concept, which tracks how many times users have approved some item, must remember which user issued each upvote in order to prevent double voting, but the date of the upvote would likely not be needed.
+
+Necessity. Generally, the state should not include components that are not necessary to support the actions. Example: a Reservation concept need not store reservations that have been canceled; a Trash concept need not store the original location of an item if there is no restore action; a Voting concept need not store the time at which a vote occurred, if all votes received before some deadline are treated equally.
+
+There is a subtle qualification to this principle. Sometimes it is useful to enrich the state in ways that anticipate future functionality. Example: in a Moderation concept, there might be no actions that require storage of posts that have been rejected by a moderator, but it might be sensible to store them anyway if you anticipate adding, for example, functionality that recommends acceptance or rejection based on treatment of prior posts from the same user.
+
+Relation direction. The direction in which you declare a relation usually corresponds to the most common direction of lookup. Example: in the Folder concept, the relation between folders and the objects they contain would be declared as
+
+contents: Folder lone -> set Object
+
+
+and not
+
+parent: Object -> lone Folder
+
+
+since you expect to navigate from a folder to its objects, not vice versa. But like tables in a relational database (and unlike mappings in a programming language), the direction of a relation doesn’t fundamentally matter, and you can always do it either way, so you long as you’re consistent in how you refer to it. Example: if an Invitation concept included the relation
+
+inv: Person -> Person
+
+
+you would have to make sure that you interpreted it consistently, so that p.inv means either the persons invited by p or the persons who have invited p, but not both!
+
+Unordered relationships. Mathematically, a relation is always directed, and corresponds to a set of ordered pairs or arrows between objects. To represent a symmetric, unordered relationship, you can define a symmetric relation that includes pairs in both directions. Example: the Friend concept may have a relation
+
+friends: User -> User
+
+
+that contains both (u1, u2) and (u2, u1) when users u1 and u2 are friends.
+
+Most abstract structures. The state should not include structural decisions that needlessly complicate the state and limit the freedom of the implementer. In particular, don’t use a sequence (ordering some elements) when a set suffices. Example: you might think that the messages in a Group concept should be stored as a sequence, but since none of the actions involve sequence manipulations, and each message can appear only once, a set of messages is better. If you want the concept to contain enough information for messages to be displayed in order, you can associate a date with each message and assume the mapping of the concept to the user interface sorts messages by date.
+
+Abstract types. Don’t use a primitive type that has properties that aren’t necessary for the concept behavior. Example: a Ticket concept may generate identifiers for tickets which, in the implementation, will happen to be integers that are generated in order. In the concept design, however, all that matters is that the ticket identifiers are distinct, so you should introduce an abstract type TicketId to represent them rather than using Int.
+
+Richer abstract types. Another reason to introduce an abstract type is to record in the design that a type will have more properties than a primitive type. Example: rather than representing an email address as String, represent it as an abstract EmailAddress type, to capture the fact that email addresses have a particular form that can be validated.
+
+Polymorphism. In an app that you’re designing, a concept will often be motivated by a need that is related to a particular kind of object, but the concept itself will not rely on any properties of that object. Example: a Hold concept in a library app that governs how borrowers place holds on books need only associated borrowers with books, and doesn’t need the borrowers or the books to have any particular properties.
+
+Types of objects that are not specific to the concept (and are generated by it) should be represented by type parameters, making the concept polymorphic or generic. Example: the Hold concept might be declared as Hold<User, Item>, where User and Item are type variables (that is placeholders for concrete types that will be provided when the concept is used).
+
+Carrier types. A concept will often introduce a type to represent a set of objects that is central to the concept. In this case, you can overload the name and use it for both the concept and the type, disambiguating them by context. Example: the Group concept has a set of groups of type Group; the Post concept has a set of posts of type Post; the Invitation concept has a set of invitations of type Invitation. When instantiating a polymorphic concept, you can refer to these types in a qualified name. Example: an Upvote concept is defined polymorphically over a generic type of Item (the items that are upvoted). The concept would be declared as Upvote<Item>, and can then be instantiated as Upvote<Post.Post> to indicate that, in this app, the target items are the posts of the Post concept.
+
+Example: the Hold<User, Item> from the library app might be instantiated as Hold<User.User, LibraryCatalog.Book> with a User type from a User concept and a Book type from a LibraryCatalog concept.
+
+No external types. Concepts should be fully independent of one another. This is what makes them understandable to users and reusable across applications and even domains. So a concept’s state should never refer to types that are introduced in another concept. Example: an Upvote concept in a social media app should not refer to the type of posts of a Post concept through a state component such as
+
+concept Upvote
+state
+  upvotes: Post -> set Vote
+
+
+Instead, any type whose objects will (at runtime) come from another concept should be declared as a type parameter so that the concept is fully generic (see polymorphism above):
+
+concept Upvote <Item>
+state
+  upvotes: Item -> set Vote
+
+
+This principle will actually force you to introduce polymorphism whenever objects are to be shared between concepts, because there’s no other way to say that a type in one concept matches a type in another (except for the primitive types such as String).
+
+Primitive types. The standard primitive types are assumed to be defined globally, so a concept can refer to types such as String, Integer, Bool, etc., and use their standard operations (such as concatening strings, adding integers) in defining actions.
+
+Sequences. When an ordered collection of elements is needed, a sequence can be used. Example: in a Chatbot concept, the transcript is a sequence of queries and responses:
+
+Query, Response: set Entry
+transcript: seq (Query + Response)
+
+
+(The plus is a union operator, so Query + Response is the set that includes both queries and responses.)
+
+Concepts aren’t classes. A common misunderstanding is to think of a concept as a class that has instances, with the concept’s state variables being the instance variables of the class. Example: you might write
+
+concept User
+  state
+    friends: set User
+
+
+imagining a collection of user objects each of which points to a set of friends. This is wrong, and assumes a much more complicated set up in which types occurring in state declarations can themselves be concepts. The correct view is that a concept is a state machine whose non-primitive types denote objects only in the sense that they have identity, not in the object-oriented sense of carrying methods and so on. The correct way to write this concept is
+
+concept Friend <User>
+  state
+    friends: User -> User
+
+
+which introduces a Friend concept that stores a friend graph.
+
+Background
+
+Implementation bias. Explain origin in VDM. Response to critique of algebraicists. Example of statistics bag from Carroll Morgan.
+
+« PREV
+Concepts are state machines
+NEXT »
+Concept criteria: what's a concept?
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Concept composition and sync
+September 14, 2022
+ · 11 min · Daniel Jackson | 
+Comments
+
+In another tutorial, I showed a concept definition for Yellkey, a popular URL shortening service:
+
+concept Yellkey
+purpose shorten URLs to common words
+principle
+  if you register a URL u for t seconds
+  and obtaining a shortening s, looking up s
+  will yield u until the shortening expires
+  t seconds from now
+state
+  used: set String
+  shortFor: used -> one URL
+  expiry: used -> one Date    
+  const shorthands: set String
+actions
+  // register URL u for t seconds
+  // resulting in shortening s
+  register (u: URL, t: int, out s: String)
+    s in shorthands - used
+    s.shortFor := u
+    s.expiry := // t secs after now
+    used += s
+
+  // lookup shortening s and get u back
+  lookup (s: String, out u: URL)
+    s in used
+    u := s.shortFor
+
+  // shorthand s expires
+  system expire (out s: String)
+    s.expiry is before now
+    used -= s
+    s.shortFor := none
+    s.expiry := none
+
+
+Although it’s fairly simple and straightforward, there’s something unsatisfying about this concept.
+
+The criteria for concepts include being familiar and reusable. The essential functionality that this concept offers—shortening URLs—is common to many different shortening services, some freestanding (such as tinyurl.com) and others embedded in larger applications (eg, Google short URL option in Google Forms). But this concept would not be a good match for those other settings because it includes the expiration functionality.
+
+What’s going on here is that we seem to have two concepts: one about URL shortening and the other about expiry. Can we disentangle these?
+
+Factoring concepts
+
+Here’s how we might factor the Yellkey concept into two more basic and reusable concepts. First, we define a concept that provides shorthands:
+
+concept Shorthand [Target]
+purpose provide access via shorthand strings
+principle
+  after registering a target t and obtaining
+  a shorthand s, looking up s will yield t:
+  register (t, s); lookup (s, t') {t' = t}
+state
+  used: set String
+  shortFor: String -> opt Target
+  const shorthands: set String
+actions
+  register (t: Target, out s: String)
+    s in shorthands - used
+    s.shortFor := t
+    used += s
+  unregister (s: String)
+    s in used
+    used -= s
+    s.shortFor := none
+  lookup (s: String, out t: Target)
+    s in used
+    t := s.shortFor
+
+
+This is just like our Yellkey concept, but the expiry-tracking functionality has been removed. Note also that I’ve made the concept polymorphic: it no longer translates shorthands into URLs, but into objects of some unspecified type Target. This would allow the Shorthand concept to be used in many more contexts; you could have shorthands for file paths in a file system, for example, or for commands in a user interface.
+
+Now we turn the expiry-tracking functionality into its own concept:
+
+concept ExpiringResource [Resource]
+purpose handle expiration of short-lived resources
+principle
+  after allocating a resource r for t seconds,
+  after t seconds the resource expires:
+  allocate (r, t); expire (r)
+state
+  active: set Resource
+  expiry: Resource -> one Date    
+actions
+  allocate (r: Resource, t: int)
+    r not in active
+    active += r
+    r.expiry := // t secs after now
+  deallocate (r: Resource)
+    r in active
+    active -= r
+    r.expiry := none
+  renew (r: Resource, t: int)
+    r in active
+    r.expiry := // t secs after now
+  system expire (out r: Resource)
+    r in active
+    r.expiry is before now
+    active -= r
+    r.expiry := none
+
+
+Again, I’ve made this polymorphic, so that any kind of resource can have its expiry tracked. This concept could be used to implement (the rather mean) control that turns off wifi access after the time paid for has passed.
+
+And because I’m anticipating using this concept in a more general setting, I’ve included two additional actions that let you deallocate a resource before it expires, or renew so that its life is extended.
+
+Composing concepts with syncs
+
+Now we need to put our two concepts together to recover the functionality of our original Yellkey concept. We do this by first instantiating the concepts with the appropriate types:
+
+app YellKey
+  include HTTP
+  include Shorthand [HTTP.URL] 
+  include ExpiringResource [HTTP.URL]
+
+
+I’ve included a concept called HTTP that I haven’t specified that defines the URL type. In a fuller description of Yellkey, this concept would allow us to augment the lookup with a redirect.
+
+With the concepts in hand, we now associate their actions through synchronizations:
+
+  sync register (url: URL, short: String, life: int)
+    when Shorthand.register (url, short)
+    ExpiringResource.allocate (short, life)
+
+  sync expire (out short: String)
+    when ExpiringResource.expire (short)
+    Shorthand.unregister (short)
+    
+  sync lookup (short: String, url: URL)
+    Shorthand.lookup (short, url)
+
+
+A synchronization (or “sync”) constrains the executions of the concepts so that whenever one particular action occurs in one concept, some other actions occur in other concepts. So the first one says that when a shorthand is registered (in the Shorthand concept) that same shorthand is allocated as a resource (in the ExpiringResource concept). The second one says that when a shorthand expires (in ExpiringResource) it is unregistered (in Shorthand). The third sync includes only one action; its effect is just to make the lookup action (in Shorthand) available as an application action.
+
+Concept actions that aren’t mentioned in syncs don’t occur in the application. Actions like Shorthand.unregister are excluded because Yellkey only lets you register shorthands and doesn’t let you unregister them. Similarly, you can’t renew a shorthand (even though the ExpiringResource includes an action to describe that functionality).
+
+Concept synergy
+
+In any design, composing concepts brings to whole (the overall app) the benefits of each of the parts (the constituent concepts). In some designs, something magical happens, and the benefit to the whole is more than the sum of the benefits of the parts. This is compositional synergy.
+
+Such a synergy occurs here. You might think that composing with ExpiringResource would add only a limitation from the user’s perspective: that a resource that would otherwise be free is now limited. But in this case, there is a real benefit that comes with this limitation. Because the shorthands have brief lifetimes, it’s possible to serve the same size user base with a much smaller dictionary of possible shorthands (the set-valued shorthands component in Shorthand), and that means that the shorthands can all be familiar words.
+
+Another example: user sessions
+
+Factoring Yellkey into more basic concepts may not seem very surprising since it’s not (yet at least) a design pattern that is used elsewhere. But sometimes even a concept that seems to be a widely used pattern can profitably be broken down into more elemental concepts.
+
+The standard functionality that governs website sessions is such a case. Although we could easily describe it as a single concept, we can expose more structure (along with more opportunities for reuse) by treating it as a composition.
+
+First, let’s define the most basic form of user authentication in which a user registers with a username and password and can later authenticate by entering the same username and password:
+
+concept User
+purpose authenticate users
+principle
+  after a user registers with a username and password,
+  they can authenticate as that user by providing a matching
+  username and password:
+  register (n, p, u); authenticate (n, p, u') {u' = u}
+state
+  registered: set User
+  username, password: registered -> one String
+actions
+  register (n, p: String, out u: User)
+    u not in registered
+    registered += u
+    u.username := n
+    u.password := p
+  authenticate (n, p: String, out u: User)
+    u in registered
+    u.username = n and u.password = p
+
+
+The state holds the set of registered users, and for each of them, a username and password. The register action allocates a user identity (which is an output of the action) and associates the provided name and password with it. The authenticate action has no effect on the state; its specification consists only of a precondition that the provided name and password match those of some registered user, whose identity is returned.
+
+Now we define a separate concept to represent session management:
+
+concept Session [User]
+purpose authenticate user for extended period
+principle
+  after a session starts (and before it ends), 
+  the getUser action returns the user identified at the start:
+  start (u, s); getUser (s, u') {u' = u}
+state
+  active: set Session
+  user: active -> one User
+actions
+  start (u: User, out s: Session)
+    s not in active
+    active += s
+    s.user := u
+  getUser (s: Session, out u: User)
+    s in active
+    u := s.user
+  end (s: Session)
+    active -= s
+
+
+The state here holds the set of active sessions, and for each one, the user associated with it. There’s an action to start a session, which takes a user and returns a fresh session identifier; an action to end a session; and an action (performed mid-session that obtains the associated user).
+
+Now we can assemble the conventional user session by synchronizing these two concepts:
+
+concept UserSession
+  include User
+  include Session [User.User]
+  
+  sync register (username, password: String, out user: User)
+    User.register (username, password, user)
+
+  sync login (username, password: String, out user: User, out s: Session)
+    when User.authenticate (username, password, user)
+    Session.start (user, session)
+
+  sync authenticate (s: Session, u: User)
+    Session.getUser (s, u)
+
+  sync logout (s: Session)
+    Session.end (session)
+
+
+The actions of the composition are:
+
+register: the user registers with a username and password; this is just the register action of the User concept;
+login: the user authenticates with a username and password (in the User concept) and a fresh session is allocated (in the Session concept);
+authenticate: the user is spontaneously authenticated mid-session by the execution of the getUser action of Session;
+logout: the user closes the session with the end action of Session.
+Concepts are abstract
+
+It’s important to understand that a concept describes a pattern of behaviors that users may observe. It may be implemented in a single computing device, but that is not necessary. The state may be distributed, with even a single component spread across nodes, and the actions likewise can be performed at different locations.
+
+In a standard web stack, the User and Session states are both stored on the server. To enable the client to present a session identifier to the server, there is usually an additional piece of distributed state, which could be modeled like this:
+
+cookies: Client -> opt Session
+
+
+Each client is optionally associated with a session identifier; this information is typically stored in a cookie that the server sends to the client browser that is then set aside and sent back to the server with every request to its domain.
+
+Actions likewise are abstractions, and a single action typically corresponds to a (potentially elaborate) sequence of steps. For example, when the user executes login, the following steps typically occur:
+
+The user enters a username and a password in a web form and clicks the submit button;
+The client program running in the user’s browser makes an HTTP request to the server with this data;
+A controller method executes in the server, and requests are made to a database, often running on another machine;
+The session identifier is returned, encrypted, in a cookie to the client, which saves the cookie locally.
+Why more basic concepts are better
+
+To see why factoring this functionality into two concepts makes sense, consider some variant designs:
+
+Biometric authentication. Suppose the user logs in not with a username and password, but rather using some biometric property. To accommodate this, we can just swap out the password based authentication for a biometric authentication concept. The Session concept remains unchanged.
+Mid-session authentication. Some apps that have sessions still require an explicit user authentication in the middle of a session for extra security. For example, if you try to execute a large financial transaction on a banking app, you will typically be required to enter your username and password again even if you’re already logged in. This is easily accommodated with the existing authenticate action in User. If we hadn’t had a separate concept, we would have needed to add a new action.
+Non-session authentication. Some situations use authentication without sessions at all. For example, some apps let you unsubscribe from a service by clicking on a link that opens a browser but then requires you to enter your username and password to perform that one action. And operating systems often require you to authenticate for certain actions: MacOS requires authentication for opening apps for the first time, for example, and for any action that requires superuser status. This functionality would require the creation of the User concept if it hadn’t already been defined.
+Making sessions expire
+
+It’s regarded as good security practice to terminate sessions automatically after some time has passed. This is especially important when the app is running on a public machine, and if a user forgot to check out, the next user would be able to use their existing session.
+
+How can we achieve this? You saw this coming: we can use our friend the ExpiringResource concept. All we need to do is treat sessions as resources, allocating them when sessions start, and ending sessions when the resources expire:
+
+concept ExpiringUserSession
+  include User
+  include Session [User.User]
+  include ExpiringResource [Session.Session]
+  
+  sync register (username, password: String, out user: User)
+    User.register (username, password, user)
+
+  sync login (username, password: String, out user: User, out s: Session)
+    when User.authenticate (username, password, user)
+    Session.start (user, session)
+    ExpiringResource.allocate (session, 300) // set expiration to 5 mins
+
+  sync logout (s: Session)
+    when Session.end (session)
+    ExpiringResource.deallocate (session)
+    
+  sync authenticate (s: Session, u: User)
+    Session.getUser (s, u)
+
+  sync terminate (s: Session)
+    when ExpiringResource.expire (s)
+    Session.end (s)
+
+« PREV
+Concept criteria: what's a concept?
+NEXT »
+Concept dependencies and subsets
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+How software succeeds
+The first step to great software: scenarios of success
+January 8, 2024
+ · 9 min · Daniel Jackson | 
+Comments
+
+For a video version of this post, see my recent TEDx talk.
+
+Now translated into Japanese by Takeo Imai!
+
+Diagnosing software success
+
+If you want to make software that’s successful, it helps to start by looking at examples of success. In this post, I look at one well-known example and try and identify what made it succeed—its secret sauce—and then show how the same strategy can be applied to similar successes.
+
+When you try to figure what made some app super successful, and you ask users why they like it, they’ll often say “because it just works.” Uncovering what this is about—what “just working” really means—is not easy, but it’s possible to identify the key elements of “just working” and I’ll do that later.
+
+How Zoom killed Skype
+
+In 2019, Skype had four billion registered users, and about a third of the video-call market. Then the pandemic hit. Zoom, a product few had even heard of, took off and “zooming” became a household word. By 2021, Zoom had half the market and almost a billion dollars in revenue, and Skype had receded out of view.
+
+Zoom is one of those apps that people say “just works.” To explore this, let’s think about how Zoom works, from a user’s perspective. You create a meeting, which generates a link you share with your friends. Then, you start the meeting and your friends can join in their own time, using the link you gave them. When you’re done, you end the meeting. We can depict this scenario in a diagram showing the actions taken, with forking arrows in the joining step to suggest that multiple people can join in whatever order:
+
+Now compare this to using Skype. To set up a group video call in Skype, you add each of your friends to the group, then you call, some of them answer, and then you hangup:
+
+At first blush, this doesn’t look any worse. It’s not more complicated in terms of the number of steps or the structure of the scenario. The problem is that some of the steps, which I’ve outlined with red boxes, are painful. The add step means going through your contact list and finding them one at a time. If one of your friends isn’t in your contact list, you’ll have to get their contact info and include it. Worse, if one of your friends isn’t a Skype user, you won’t be able to invite them at all. The answer step isn’t so easy either. Your friend has to open the app and either be there at the moment that your call comes in, or has to find a notification that they missed.
+
+Now, maybe you’re thinking this makes a mountain out of a molehill. If you just want to talk to two friends and they’re already on Skype, it will work just fine. And you’d be right. But what happened in the pandemic was that things changed, and suddenly people wanted to talk to all kinds of different groups of people—friends, colleagues, neighbors—and in larger numbers than before. So the small annoyances of Skype became huge barriers.
+
+In that context, Zoom’s solution was what my colleague Merrick Furst calls a “not not.” It was not OK to not have the Zoom scenario, which allowed you to organize a meeting merely by sharing a link, and to join a meeting just by clicking on it, whether or not you had a Zoom account.
+
+Not the whole story
+
+That’s not the whole story, of course. The switch from Skype’s video call scenario to Zoom’s meeting scenario wasn’t so sudden or clear cut.
+
+The Zoom idea (having a meeting link created asynchronously in advance) might have originated with LogMeIn in 2010, a company that built a video conferencing solution that was aiming to be much more lightweight than existing offerings from companies like Citrix. Zoom used this idea from its founding in 2012, but by 2020, it wasn’t the only company to have recognized its value. Skype added meeting links in 2015, and Google Hangouts had them a year later.
+
+But in both those cases, the idea was integrated half-heartedly. It wasn’t the default way to start a meeting. In Skype you couldn’t link to a video call directly (but only to a chat, from which a video call could be launched). When Skype realized this (belatedly, in April 2020), they added a new feature called Meet Now that allowed direct links to video calls. And in Hangouts, although the host could admit users without accounts, they had to be approved (as in Zoom’s “waiting room”), a nuisance for a large (and not private) meeting.
+
+There are other complications too. Zoom’s success undoubtedly benefited from the ease of installing the app, which relied in part on disreputable techniques (learned these from malware developers) for working around operating system protections that would have required additional approval steps from the user. Zoom also lied about end-to-end encryption.
+
+None of these complications, however, obscures the fact that Zoom offered a scenario—a pattern of interaction—that was a better match to what users needed than its competitors.
+
+What “just works” means
+
+With all this in mind, we can now address the question: what did people mean when they said that they switched to Zoom because it “just works”?
+
+A compelling scenario, so that it’s obvious what steps you have to take, and in what order. Zoom makes this easy, because there are so few steps, and at any time, you have very few options. Having created meeting, you can’t do much except start it; and having started or joined it, there’s nothing to do except leave. (Of course, there are other actions you can take, like muting your microphone, but it’s pretty obvious that those are orthogonal to the main meeting scenario).
+No pain points when you execute the scenario, like having to find contacts to add to a group call in Skype, or having to open an account to respond to a call invitation.
+A simple purpose, against which an app can be readily judged. For Zoom, that purpose was opening a video call with multiple participants. Not all apps have such a unitary purpose; Photoshop, for example, fulfills so many different and intricate purposes that I doubt anyone expects it to “just work.”
+Just So stories
+
+Merrick Furst, whom I mentioned earlier for his idea of “not nots” is skeptical of what he calls “just so stories” that present supposedly compelling explanations of why some innovation succeeded or failed. It’s a great term, harking back to Rudyard Kipling’s children’s stories that according to the biologist Lewis Held “offered fabulous tales about how the leopard got its spots, how the elephant got its trunk, and so forth” and that, despite being wonderfully entertaining, were “poor substitutes for real understanding.”
+
+It’s possible that my theory of Zoom’s rise is a “just so story.” Perhaps that Zoom simply reached a tipping point and became dominant due to the network effect, for example.
+
+But here’s the nub of it. If my goal were to give you a way to determine reliably whether a particular company’s innovation would fail or succeed in the marketplace, this might be fatal.
+
+My goal instead is to find ways to improve the design of software, and from that perspective the Zoom vs Skype story seems to me on solid ground. Whether or not Zoom succeeded because of its meeting scenario is not so crucial. What matters is that it succeeded with this scenario. This design, in which a link is sent asynchronously, can be recognized—in the context of the emergence of larger, ad hoc video calls—as far superior to the design in which participants are invited directly as existing users of a platform.
+
+More examples
+
+Two more examples of this idea. Apple’s iPod was sleeker than existing MP3 players when it came out in 2001, but it didn’t explode until a few years later. One crucial innovation might explain this: the opening of the iTunes store (in 2003). The scenario upgrade was from having to rip CDs (or worse find pirated songs online) to a being able to buy single songs, sync them to your device and play them immediately:
+
+Walter Isaacson credits Steve Jobs with the crucial insight here, and marvels at how nobody else saw this opportunity (especially Sony, which not only lead in consumer electronics but also had its own music studios).
+
+WhatsApp was founded in 2009, but its meteoric rise began in 2011. End-to-end encryption was still five years away, and free texting had been around since 2006. So what happened in 2011? In short, group chat, so that rather than having to add recipients one at a time to each thread, you could invite your friends to join a group, and then all your messages would be shared with whoever had joined:
+
+Other companies were trying to capitalize on group chat at the same time, but WhatsApp was the clear winner, perhaps because it already had a strong user base.
+
+Lessons
+
+In some sense, the key point here is unsurprising: people adopt new tools that change their pattern of behavior, by making it simpler and by eliminating pain points.
+
+But despite its simplicity, this idea has some major ramifications for software:
+
+Scenarios explain software. Software apps, like other innovations, can be explained by usage scenarios. These scenarios aren’t the mundane use cases or user stories that we’re familiar with; they’re more like Michael Polanyi’s operational principles that capture the very essence of a machine’s design.
+Innovation = scenario change. Bruno Latour explains the emergence of technology in a similar way. Without doors, you’d have to break a hole in a wall every time you leave a building, and patch it on your return: hardly convenient. When a software scenario looks simple or trivial, appreciating it may require comparison to what came before.
+Simplicity matters. Don Norman taught us that even knowing how to operate a door can be hard. For software, many pitfalls lie between the basic scenario and its realization in the context of a user interface. If the scenario isn’t conveyed clearly and easy to execute, it might as well not exist.
+
+The lesson for any start-up, in short, is: know your scenario. And make sure you don’t get distracted and that you focus on delivering it as directly and compellingly as you can.
+
+But what about more complex apps that seem to embody multiple scenarios? That’ll be the topic of my next post.
+
+NEXT »
+Design vs. engineering
+© 2026 Daniel Jacksonhttps://essenceofsoftware.com/
+https://essenceofsoftware.com/ask/
+https://essenceofsoftware.com/buy/
+https://essenceofsoftware.com/reviews/
+https://essenceofsoftware.com/author/
+https://essenceofsoftware.com/posts/
+https://essenceofsoftware.com/tutorials/
+https://essenceofsoftware.com/studies/
+https://essenceofsoftware.com/subscribe/
+https://forum.essenceofsoftware.com/
+https://www.youtube.com/watch?v=LtvkRJuMa6A
+https://bonotake.hatenablog.com/entry/2024/04/05/150812
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#diagnosing-software-success
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#how-zoom-killed-skype
+https://www.amazon.com/Heart-Innovation-Navigating-Authentic-Demand/dp/152300570X
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#not-the-whole-story
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#what-just-works-means
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#just-so-stories
+https://en.wikipedia.org/wiki/Just_So_Stories
+https://en.wikipedia.org/wiki/Network_effect
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#more-examples
+https://en.wikipedia.org/wiki/Steve_Jobs_%28book%29
+https://www.nytimes.com/2011/03/11/technology/11group.html
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#lessons
+http://www.polanyisociety.org/mp-structure.htm
+http://www.bruno-latour.fr/node/258.html
+https://normandoors.tumblr.com/
+https://essenceofsoftware.com/tutorials/design-general/design-vs-engineering/
+https://essenceofsoftware.com/
+https://essenceofsoftware.com/tutorials/gentle-intro/how-software-succeeds/#topThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Levels of design
+August 2, 2022
+ · 3 min · Daniel Jackson | 
+Comments
+
+When you’re diagnosing a usability snag, or coming up with a new design idea, it’s helpful to know what level you’re working at.
+
+Over the years, designers and researchers have defined various levels, reflecting their view of design and what they emphasize.
+
+I find the following scheme most helpful:
+
+Physical. If you want to think of levels as low and high, this one is at the bottom. It’s the level of design in which you’re concerned about the physical (and physiological) qualities of human users. So it might involve physical things (like picking colors), but it includes less tangible aspects too (such as how long an action can take before you need to show a progress bar). To do this kind of design, you need to know a bit about human anatomy and physiology. For example, Fitts’s Law tells you how long it takes to move a pointing device to its target; perceptual fusion tells you that a delay of more than 10ms will be perceptible; and the fact that 1 in 12 males is red-green colorblind says you’d better not rely on those colors for important distinctions.
+Linguistic. This level involves design around language, and how you can use icons and words to convey information to users. Unlike the physical level, this level is culturally dependent: a white circle with a red border means no entry to Europeans, but not to Americans. One of the most important design heuristics is to use linguistic cues consistently within your app and across apps.
+Conceptual. This level is about the semantics of an app: its behavior, given by the actions you can perform and the state the actions read and write, and the meaning and implications of those actions and state.
+
+Here’s a picture illustrating these levels. The illustration for the linguistic level is a British road sign affectionately known as “man having trouble opening umbrella” (illustrating the subjectivity of linguistic signals).
+
+Levels of impact? An orthogonal dimension
+
+You may wonder if these levels correspond to the amount of impact a design decision can have. There’s some truth in that: in particular, because concept design questions address the question of what an app does and what purposes it fulfills, they tends to be more impactful. But the scope of impact—on a scale that might include personal, group, society, planet—is not so neatly tied to the levels.
+
+At the conceptual level, a design decision can have impact at any scale. We’ve come to understand, for example, that the Upvote concept used in social media apps has its immediate impact in the quality of the ranking, and how well it serves the interests of an individual user; a deeper impact in terms of the user’s psychology (for example, encouraging addiction to social media); a more widespread impact on a social group (for example teenagers competing for attention and approval); and even impact on an entire society (for example, with the way the concept enables the spread of disinformation).
+
+And wider impacts can occur even at the “lowest,” physical level. A design that requires a particular physical ability can disadvantage large numbers of users. Poor use of color, for example, might make an app unusable to the almost 8% of men who experience color-blindness.
+
+« PREV
+Simplicity
+NEXT »
+Beyond the user interface
+© 2026 Daniel JacksonThe Essence of Software
+FAQ
+Buy
+Reviews
+Author
+Blog
+Tutorials
+Case Studies
+Subscribe
+Form, context & misfits
+August 2, 2022
+ · 5 min · Daniel Jackson | 
+Comments
+What is a design problem?
+
+What exactly is a design problem? And why are design problems often hard to solve?
+
+The most compelling answer to this question, in my view, comes from Christopher Alexander in his influential book Notes on the Synthesis of Form (1964).
+
+Most of the book is about a way to structure goals into a tree, by noting alignments and conflicts between them, and grouping them to minimize conflicts across groups. This idea is very similar to Herb Simon’s notion of nearly decomposable systems, which was described in his “Architecture of Complexity” paper (1962) two years before.
+
+Form, context, ensemble and fit
+
+For me, however, the most interesting and valuable part of the book is the framework laid out at the very beginning on the essence of the design problem.
+
+Design, Alexander explains, is the creation of a form within a context. Together these make an ensemble. The designer’s task is to ensure that the form fits the context within the bounds of the ensemble as a whole. A cork, for example, is a form that has to fit in the context of a wine bottle; together the cork and bottle make an ensemble.
+
+A rich framing
+
+This framing is richer and more subtle than it first appears to be:
+
+Choice of ensemble. Factors beyond the ensemble are not considered, so the choice of the ensemble places implicit bounds on the fitness criterion. If the ensemble for the cork design is expanded to include the wine cellar, the designer might need to consider the propensity of the cork to rot or dry out in different conditions. If expanded even further to include the trees from which the material of the cork is harvested, ecological considerations may arise, and suggest a different material.
+Choice of boundary between context and form. Even if the ensemble is fixed, the boundary between form and context is not. Suppose the ensemble for the cork design comprises the wine and its containers, the producers and the consumers, and fitness includes not only maintaining the freshness of the wine but also cost. In this case, a designer might propose switching from glass bottles to aluminum cans, identifying the context not as the glass bottle into which the cork is inserted but as the conditions of production, transportation and usage of the container.
+Simple fitness criteria. In simple cases, fitness can be reduced to simple criteria. Alexander gives an example of a metal face fitting against the surface of a standard steel block, which is (for all practical purposes) perfectly smooth. In this case, fitness amounts simply to whether or not the surface of the face is level enough; it can be tested by inking it and noting marks on the high spots; and it can be judged without testing in context by specifying the permitted variance and measuring it. This kind of situation is more common in engineering than in the design of artifacts for human use.
+Unknowable fitness criteria. In more complicated cases, the criteria for fitness are so numerous that they cannot even be articulated. Worse, some criteria cannot even be predicted. The ring/silent switch on the iPhone X turned out for many users (including me) to be a hair puller. For some reason, the gap between the switch and the bezel traps hairs which then get yanked out when the phone is moved away from your head. Needless to say, users were not delighted by this feature and Apple reportedly was willing to replace their phones. If one were writing a list of requirements for a ring/silent switch, it seems unlikely that “don’t pull hair out” would be included.
+Misfits
+
+The implications for software design, and design more generally, are far reaching:
+
+Completeness in requirements. The idea that requirements should be “complete” is rendered absurd, since the list of fitness criteria is infinite and unknowable.
+Misfits. The best we can do, Alexander asserts, is identify the most likely misfits: ways in which form and context and likely to not fit together. In designing a file system, for example, we might identify files getting accidentally deleted as a critical misfit: this is what motivates the Trash concept (and indicts the design of the Unix command line*). Being concrete, negative scenarios, misfits are explicit and tangible, so they’re easy to explain and understand.
+Experiment. The only completely reliable way to identify misfits is to try the form in the context and see what happens. In practice, however, misfits may take time to emerge, and may have already caused unacceptable damage before they are detected. Prototyping lets you test your design with lower risk and lower cost, but the context of the prototype may not match the real context well enough to catch even serious misfits (especially those with rare but disastrous consequences).
+Experience. Most misfits are identified not through experiments but from experience. If you’re designing an app for selling event tickets, for example, you would mitigate the risk of scalping; if you’re designing a backup utility, you’d want to defend against ransomware attacks. Neither of these misfits is predictable in the abstract, but failing to consider them, given all the experience we have building such systems, would be unforgivable.
+Patterns. Where does such knowledge come from if the designer lacks the right experience? This is what patterns offer: a way to record our accumulated experience about particular design problems and their solutions. Patterns not only codify designs that have worked well in practice. They can also highlight common misfits and their mitigations. In a catalog of concept patterns, the entry for Upvote would mention the problem of duplicate votes, and ways to prevent them (such as using cookies or IP addresses).
+
+* Just consider what happens if instead of typing rm *.o you fail to hold down the shift key and type rm *>o instead.
+
+« PREV
+How great design happens
+NEXT »
+Generic fitness criteria
+© 2026 Daniel Jackson

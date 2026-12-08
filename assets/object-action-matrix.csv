@@ -1,0 +1,4 @@
+object,verb,precondition,result_state,reversibility,signifier,signifier_kind,discovery_path
+obj-asset,archive,state==active,archived,reversible via unarchive,dashed border,state,hover
+obj-asset,rename,,renamed,reversible,inline caret,affordance,click name
+obj-project,create,,project created,irreversible while non-empty,+ button in rail,affordance,always visible

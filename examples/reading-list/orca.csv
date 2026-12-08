@@ -1,0 +1,22 @@
+kind,id,name,purpose,target,relation,cardinality,join,precondition,transition,reversibility,value_type,notes
+object,obj-book,Book,A volume the reader tracks,,,,,,,,,
+object,obj-shelf,Shelf,A named grouping the reader maintains over time,,,,,,,,,
+object,obj-note,Note,A remark attached to one book,,,,,,,,,single-verb by design
+object,obj-placement,Placement,One book sitting on one shelf,,,,,,,,join object, single-verb by design
+relationship,rel-shelf-book,Shelf holds Book,,obj-shelf,holds,n:m,obj-placement,,,,,
+relationship,rel-placement-shelf,Placement points at Shelf,,obj-placement,points,1:1,,,,,,
+relationship,rel-placement-book,Placement points at Book,,obj-placement,points,1:1,,,,,,
+relationship,rel-book-note,Book carries Note,,obj-book,carries,1:n,,,,,,
+cta,cta-book-finish,Finish Book,Move a book out of the active queue,obj-book,,,state==reading,reading->finished,reversible (reopen),,,
+cta,cta-book-drop,Drop Book,Abandon a book without deleting it,obj-book,,,state==reading,reading->dropped,reversible (resume),,,
+cta,cta-book-reopen,Reopen Book,Return a closed book to the active queue,obj-book,,,state in (finished;dropped),closed->reading,reversible,,,
+cta,cta-book-delete,Delete Book,Remove a book and its notes for good,obj-book,,,state in (finished;dropped),deleted,irreversible after 30 days,,,
+cta,cta-placement-move,Move Placement,Put a book on a different shelf,obj-placement,,,state==settled,settled->settled,reversed by moving back,,,
+cta,cta-shelf-create,Create Shelf,Open a new empty shelf,obj-shelf,,,name valid,created,reversible (delete while empty),,,
+cta,cta-shelf-delete,Delete Shelf,Remove an empty shelf,obj-shelf,,,state==empty,deleted,irreversible,,,
+cta,cta-note-add,Add Note,Attach a remark to a book,obj-note,,,book.state==reading,created,reversible (delete note),,,
+attribute,att-book-title,Book title,Identify the volume,obj-book,,,,,,,text,editable
+attribute,att-book-author,Book author,Attribute the volume,obj-book,,,,,,,text,editable
+attribute,att-book-state,Book state,Drive the visible verb set,obj-book,,,,,,,enum(queued|reading|finished|dropped),machine
+attribute,att-shelf-name,Shelf name,Distinguish shelves,obj-shelf,,,,,,,text,editable
+attribute,att-note-body,Note body,Carry the remark,obj-note,,,,,,,text,editable

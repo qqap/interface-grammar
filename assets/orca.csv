@@ -1,0 +1,6 @@
+kind,id,name,purpose,target,relation,cardinality,precondition,transition,reversibility,value_type,notes
+object,obj-project,Project,Container of work the user returns to,,,,
+object,obj-asset,Asset,A concrete file the project holds,,,,
+relationship,rel-project-asset,Project holds Asset,,obj-project,holds,1:n,,,,
+cta,cta-asset-archive,Archive Asset,Park an asset without deleting it,obj-asset,,,asset.state==active,active->archived,reversible (unarchive),
+attribute,att-asset-name,Asset name,Identify an asset on sight,obj-asset,,,,,text,editable

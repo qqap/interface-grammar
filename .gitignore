@@ -1,0 +1,4 @@
+*.part
+*.crdownload
+tmp-anna-dl/
+sources/raw/*.html.links

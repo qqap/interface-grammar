@@ -1,0 +1,9 @@
+object,verb,precondition,result_state,reversibility,signifier,signifier_kind,discovery_path
+obj-book,finish,state==reading,finished,reversible via reopen,checkbox tick,affordance,row hover
+obj-book,drop,state==reading,dropped,reversible via resume,aria-label "Drop",affordance,row overflow menu
+obj-book,reopen,state in (finished;dropped),reading,reversible,row dimmed,state,finished shelf
+obj-book,delete,state in (finished;dropped),deleted after 30 days,irreversible after 30 days,strikethrough title,state,overflow menu
+obj-placement,move,state==settled,settled,reversible by moving back,drag handle,affordance,drag
+obj-shelf,create,name valid,created,reversible while empty,+ shelf button,affordance,rail foot
+obj-shelf,delete,state==empty,deleted,irreversible,trash on rail row,affordance,row hover
+obj-note,add,book.state==reading,created,reversible,annotate icon,affordance,reader margin
