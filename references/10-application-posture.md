@@ -74,19 +74,19 @@ An interface’s visual and behavioral presentation ("posture") must be dictated
 
 - On the behavioral nature of design posture:
 > "From the perspective of posture, look and feel is not solely a brand or an aesthetic choice; it is a behavioral choice. Your application’s posture is part of its behavioral foundation, and whatever aesthetic choices you make should be in harmony with this posture."
-— Alan Cooper et al., *About Face 4*, Ch. 9, p. 206, [10-posture-chapter.txt#L75-L78](file:///Users/homemac/ui-skill/sources/text/10-posture-chapter.txt#L75-L78)
+— Alan Cooper et al., *About Face 4*, Ch. 9, p. 206, [10-posture-chapter.txt#L75-L78](sources/text/10-posture-chapter.txt#L75-L78)
 
 - On the architectural limits of transient posture:
 > "If you find yourself adding a dialog box or second view to a transient application, that’s a key sign that your design needs a review."
-— Alan Cooper et al., *About Face 4*, Ch. 9, p. 215, [10-posture-chapter.txt#L357-L359](file:///Users/homemac/ui-skill/sources/text/10-posture-chapter.txt#L357-L359)
+— Alan Cooper et al., *About Face 4*, Ch. 9, p. 215, [10-posture-chapter.txt#L357-L359](sources/text/10-posture-chapter.txt#L357-L359)
 
 - On treating rich web applications as workspaces rather than web pages:
 > "Websites are effective places to get information you need, just as elevators are effective places to get to a particular floor in a building. But you don’t try to do actual work in elevators. Similarly, users are not served by being forced to attempt to do real, interaction-rich transactional work using page-based websites accessed through a browser."
-— Alan Cooper et al., *About Face 4*, Ch. 9, p. 224, [10-posture-chapter.txt#L715-L719](file:///Users/homemac/ui-skill/sources/text/10-posture-chapter.txt#L715-L719)
+— Alan Cooper et al., *About Face 4*, Ch. 9, p. 224, [10-posture-chapter.txt#L715-L719](sources/text/10-posture-chapter.txt#L715-L719)
 
 - On the perpetual intermediate user demographic:
 > "Most users, for most of the time they are using a product, are neither beginners nor experts; instead, they are intermediates."
-— Alan Cooper et al., *About Face 4*, Ch. 10, p. 238, [10-posture-chapter.txt#L1115-L1116](file:///Users/homemac/ui-skill/sources/text/10-posture-chapter.txt#L1115-L1116)
+— Alan Cooper et al., *About Face 4*, Ch. 10, p. 238, [10-posture-chapter.txt#L1115-L1116](sources/text/10-posture-chapter.txt#L1115-L1116)
 
 ## Working table — pick one, then cap chrome
 
